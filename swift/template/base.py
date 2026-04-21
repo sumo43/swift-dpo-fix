@@ -510,7 +510,7 @@ class Template(ProcessorMixin):
                                         'template.init_processor(processor).')
         if isinstance(inputs, InferRequest):
             inputs = asdict(inputs)
-
+        
         if isinstance(inputs, dict):
             if self.task_type == 'causal_lm' and not self.is_training:
                 remove_response(inputs['messages'])

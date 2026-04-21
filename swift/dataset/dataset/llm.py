@@ -857,9 +857,16 @@ register_dataset(
 class OrpoDPOMix40kPreprocessor(MessagesPreprocessor):
 
     def preprocess(self, row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        if row['source'] == 'toxic-dpo-v0.2':
-            return
         return super().preprocess(row)
+
+register_dataset(
+    DatasetMeta(
+        hf_dataset_id='sumo43/agent_dataset_dpo_12',
+        preprocess_func=OrpoDPOMix40kPreprocessor(columns={
+            'chosen': 'messages',
+            'rejected': 'rejected_messages'
+        }),
+        tags=['dpo', 'orpo', 'en', 'quality']))
 
 
 register_dataset(

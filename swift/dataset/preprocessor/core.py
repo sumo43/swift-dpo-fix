@@ -59,6 +59,7 @@ class RowPreprocessor:
 
     @staticmethod
     def _check_messages(row: Dict[str, Any]) -> None:
+        row["rejected"] = row["rejected_messages"]
         if 'messages' not in row:
             return
         messages = row['messages']
